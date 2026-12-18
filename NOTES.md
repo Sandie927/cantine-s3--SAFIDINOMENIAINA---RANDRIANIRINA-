@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A |SAFIDINOMENIAINA Alexandria Jeanine De Rauzier | ETU004987 |Sandie927 |
+| Étudiant B |RANDRIANIRINA Mandroso Jean Roberto | ETU004994 |randrianirinamandroso-wq |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/Sandie927/cantine-s3--SAFIDINOMENIAINA---RANDRIANIRINA-.git
 
 ---
 

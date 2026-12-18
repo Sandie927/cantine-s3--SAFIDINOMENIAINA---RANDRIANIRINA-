@@ -1,4 +1,4 @@
-# Journal IA : ETU<numéro>
+# Journal IA : ETU<004994>
 
 > Copiez ce fichier dans `journal/` sous le nom `journal-ia-ETU<numéro>.md`.
 > L'IA est autorisée **à condition d'être déclarée ici**. Un usage non déclaré est sanctionné par une note négative.
@@ -13,7 +13,7 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
+| 1 | 18/12/2026| Claude | difference de date en php | modifie(trop long) | oui | |
 | 2 | | | | | | |
 
 ## Bilan personnel

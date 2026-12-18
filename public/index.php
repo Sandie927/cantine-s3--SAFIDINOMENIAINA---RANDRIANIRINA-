@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../modeles/VerifierR1.php';
 require_once __DIR__ . '/../modeles/VerifierR2.php';
+require_once __DIR__ . '/../modeles/Controller.php';
 
 use App\Database;
 
@@ -42,6 +43,9 @@ Flight::route('POST /reserver', function () {
 
     if ($message === null) {
         $message = VerifierR2::verifier($dateDebut, $dateFin);
+    }
+    if($message === null){
+        $message = Controller::delai_controll($dateDebut, $dateJour);
     }
 
     if ($message === null) {

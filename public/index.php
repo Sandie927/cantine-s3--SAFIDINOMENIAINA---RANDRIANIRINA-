@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../modeles/VerifierR1.php';
+require_once __DIR__ . '/../modeles/VerifierR2.php';
 
 use App\Database;
 
@@ -36,24 +38,14 @@ Flight::route('POST /reserver', function () {
     $message = '';
     $type = 'erreur';
 
-    if ($client == '' || mb_strlen($client) > 40) {
-        $message = 'R1 : Le nom doit contenir entre 1 et 40 caracteres.';
-    }
-    elseif (!is_numeric($couverts) || $couverts < 1 || $couverts > 50 || $couverts != (int)$couverts) {
-        $message = 'R1 : Le nombre de couverts doit etre un entier entre 1 et 50.';
-    }
-    else {
-        $stmt = $pdo->prepare('SELECT COUNT(*) FROM menus WHERE code = ?');
-        $stmt->execute([$menu]);
+    $message = VerifierR1::verifier($pdo, $client, $couverts, $menu);
 
-        if ($stmt->fetchColumn() == 0) {
-            $message = "R1 : Le menu n'existe pas.";
-        }
+    if ($message === null) {
+        $message = VerifierR2::verifier($dateDebut, $dateFin);
     }
 
-    if ($message == '') {
-        // R2 
-        // R3 
+    if ($message === null) {
+        // R3
         // R4 
 
         $stmt = $pdo->prepare(
@@ -79,7 +71,13 @@ Flight::route('POST /reserver', function () {
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
         'message' => $message,
         'type' => $type,
-        'saisie' => [],
+        'saisie' => [
+            'client' => $client,
+            'menu' => $menu,
+            'couverts' => $couverts,
+            'date_debut' => $dateDebut,
+            'date_fin' => $dateFin,
+        ],
         'dateJour' => $dateJour
     ]);
 });
